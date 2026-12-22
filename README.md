@@ -26,7 +26,7 @@ On first launch, your operating system may ask for Camera permission. Approve th
 - Sound and optional spoken cues, plus a desktop notification and a daily counter.
 - Live preview window with on screen detection overlays for the face box, hand skeletons, and the active touch zone.
 - Turns the camera off, including the indicator light, when you pause or step away from the keyboard.
-- Light on resources: the capture loop slows down while idle and releases the camera when you pause or step away (see How it works). No CPU benchmark is published for this repo yet, so no percentage is claimed here.
+- Light on resources: the capture loop slows down while idle and releases the camera when you pause or step away (see How it works and Benchmarks).
 
 ## Usage
 
@@ -46,6 +46,23 @@ Settings and your daily count are stored in the operating system’s application
 MediaPipe locates your face and hands in each frame. A touch is flagged when a hand stays inside the face region for longer than the hold time. Sensitivity adjusts that region: Low requires a clear touch, High also reacts to hands near the edge. The chin and beard zone below the mouth can be excluded to avoid common thinking poses.
 
 To stay light, the capture loop runs at a few frames per second while idle, speeds up only when a hand is in frame, skips the hand model when no face is present, and releases the camera when you pause or step away.
+
+## Benchmarks
+
+Headless micro-benchmarks of the non-model work, measured 22 Dec 2026 on a Linux x86_64 VM (Python 3.12.3, numpy 1.26.4), median of 5 batches. Reproduce with `python -m benchmarks.benchmark_geometry`.
+
+| Sensitivity | Ignore chin | Touch geometry (µs/call, 2 hands × 21 landmarks) |
+| --- | --- | ---: |
+| low | no | 3.62 |
+| low | yes | 4.24 |
+| medium | no | 6.52 |
+| medium | yes | 6.47 |
+| high | no | 7.45 |
+| high | yes | 8.29 |
+
+Frame preprocessing (synthetic 640×480 → 480×360 downscale, flip, BGR→RGB, numpy): 2.87 ms/frame, about 349 frames/s for that step alone.
+
+Caveats: the synthetic hands sit outside the face region, so geometry scans every selected landmark (worst case; a real touch exits early). Preprocessing uses numpy nearest-neighbour sampling instead of OpenCV's bilinear resize. MediaPipe inference and camera capture are excluded — they dominate real runtime — so no overall CPU percentage is claimed.
 
 ## Privacy
 
