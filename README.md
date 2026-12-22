@@ -26,7 +26,7 @@ On first launch, your operating system may ask for Camera permission. Approve th
 - Sound and optional spoken cues, plus a desktop notification and a daily counter.
 - Live preview window with on screen detection overlays for the face box, hand skeletons, and the active touch zone.
 - Turns the camera off, including the indicator light, when you pause or step away from the keyboard.
-- Light on resources: roughly 9% of one CPU core while actively monitoring, and close to zero when idle.
+- Light on resources: the capture loop slows down while idle and releases the camera when you pause or step away (see How it works). No CPU benchmark is published for this repo yet, so no percentage is claimed here.
 
 ## Usage
 
@@ -54,7 +54,7 @@ facemash never records, stores, or transmits anything. Frames are processed in m
 ## Development
 
 ```sh
-git clone https://github.com/Josh-Ruben/facemash
+git clone https://github.com/durgaprasad-mr/facemash.git
 cd facemash
 uv venv --python 3.12
 uv pip install -e .
