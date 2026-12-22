@@ -9,6 +9,10 @@ Everything runs locally. No video ever leaves your computer.
 ![python](https://img.shields.io/badge/python-3.9%20to%203.12-blue)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
+## Preview
+
+![facemash preview](docs/preview.png)
+
 ## Install
 
 ```sh
